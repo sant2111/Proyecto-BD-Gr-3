@@ -1,0 +1,29 @@
+DO
+SET
+ALTER TABLE
+SET
+BEGIN
+TRUNCATE TABLE
+INSERT 0 0
+INSERT 0 15
+COMMIT
+ALTER TABLE
+BEGIN
+UPDATE 3
+CALL
+ documento  |     isbn      | id_ejemplar | fecha_prestamo | fecha_limite 
+------------+---------------+-------------+----------------+--------------
+ 1000000006 | 9780000000004 |           1 | 2026-11-28     | 2026-12-12
+(1 row)
+
+DO
+psql:/scripts/pruebas-programacion.sql:68: NOTICE:  Correcto: El ejemplar 1 del libro 9780000000001 ya está prestado
+DO
+psql:/scripts/pruebas-programacion.sql:90: NOTICE:  Correcto: El lector 1000000003 tiene préstamos vencidos sin devolver
+DO
+psql:/scripts/pruebas-programacion.sql:111: NOTICE:  Correcto: El lector 1000000004 ya tiene el máximo de 3 préstamos abiertos
+DO
+psql:/scripts/pruebas-programacion.sql:130: NOTICE:  Correcto: No existe el lector con documento 9999999999
+psql:/scripts/pruebas-programacion.sql:148: NOTICE:  Correcto: No existe el ejemplar 9999 del libro 9780000000004
+DO
+ROLLBACK

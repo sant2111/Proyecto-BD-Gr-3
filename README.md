@@ -119,3 +119,47 @@
    ```bash
    docker compose down
    ```
+
+
+## Verificación del Hito 4
+
+Las pruebas se realizan en una base independiente para no afectar los datos principales del proyecto.
+
+### Preparación de la base de pruebas
+
+```bash
+docker compose exec postgres psql -U curso -d curso -c "CREATE DATABASE biblioteca_hito4_prueba;"
+docker compose exec postgres psql -U curso -d biblioteca_hito4_prueba -v ON_ERROR_STOP=1 -f /docker-entrypoint-initdb.d/01_esquema.sql
+docker compose exec postgres psql -U curso -d biblioteca_hito4_prueba -v ON_ERROR_STOP=1 -f /docker-entrypoint-initdb.d/02_programacion.sql
+docker compose exec postgres psql -U curso -d biblioteca_hito4_prueba -f /scripts/carga-lectores.sql
+docker compose exec postgres psql -U curso -d biblioteca_hito4_prueba -f /scripts/carga-libros.sql
+```
+
+La inicialización se verificó con 20 lectores, 32 libros y 94 ejemplares.
+
+### Ejecución de las pruebas
+
+```bash
+docker compose exec postgres psql -U curso -d biblioteca_hito4_prueba -P pager=off -v ON_ERROR_STOP=1 -f /scripts/pruebas-programacion.sql
+```
+
+| Caso de prueba | Resultado |
+| --- | --- |
+| Préstamo válido | Aprobado |
+| Plazo de 14 días | Aprobado |
+| Ejemplar ocupado | Rechazado correctamente |
+| Lector en mora | Rechazado correctamente |
+| Cuarto préstamo abierto | Rechazado correctamente |
+| Lector inexistente | Rechazado correctamente |
+| Ejemplar inexistente | Rechazado correctamente |
+
+El script está restringido a la base biblioteca_hito4_prueba porque reinicia los registros de préstamos para preparar los casos de prueba.
+
+Si la carga se interrumpe, se debe comprobar que el trigger quede habilitado antes de continuar.
+
+### Evidencias
+
+- [Resultados de las pruebas](evidencias/10_verificacion_hito4.txt)
+- [Procedimiento y función](evidencias/hito4/01_procedimiento_funcion.png)
+- [Pruebas funcionales](evidencias/hito4/02_verificacion_pruebas.png)
+- [Trigger habilitado](evidencias/hito4/03_trigger_habilitado.png)
