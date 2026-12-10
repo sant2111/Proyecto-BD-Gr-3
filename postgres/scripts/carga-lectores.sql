@@ -8,11 +8,12 @@ SET search_path TO biblioteca;
 
 BEGIN;
 
-TRUNCATE stg_linea, stg_lector RESTART IDENTITY;
+TRUNCATE stg_linea, stg_lector;
 
 -- 1. Leer el CSV
-COPY stg_linea (linea) FROM :'archivo' WITH (FORMAT text);
-DELETE FROM stg_linea WHERE n = 1;
+\copy stg_linea (linea) FROM pstdin WITH (FORMAT text)
+DELETE FROM stg_linea
+WHERE n = (SELECT MIN(n) FROM stg_linea);
 
 -- 2. Separar los campos
 INSERT INTO stg_lector (
@@ -20,7 +21,7 @@ INSERT INTO stg_lector (
     documento, nombres, apellidos, correo, telefono
 )
 SELECT
-    n,
+    (ROW_NUMBER() OVER (ORDER BY n) + 1)::integer,
     linea,
     array_length(string_to_array(linea, ','), 1),
     trim(split_part(linea, ',', 1)),

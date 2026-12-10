@@ -8,17 +8,19 @@ SET search_path TO biblioteca;
 
 BEGIN;
 
-TRUNCATE stg_linea, stg_libro RESTART IDENTITY;
+TRUNCATE stg_linea, stg_libro;
 
-COPY stg_linea (linea) FROM :'archivo' WITH (FORMAT text);
-DELETE FROM stg_linea WHERE n = 1;
+\copy stg_linea (linea) FROM pstdin WITH (FORMAT text)
+DELETE FROM stg_linea
+WHERE n = (SELECT MIN(n) FROM stg_linea);
 
 INSERT INTO stg_libro (
     linea_csv, contenido, num_campos, isbn, titulo,
     autor, categoria, anio_publicacion, ejemplares_disponibles
 )
 SELECT
-    n, linea,
+    (ROW_NUMBER() OVER (ORDER BY n) + 1)::integer,
+    linea,
     array_length(string_to_array(linea, ','), 1),
     trim(split_part(linea, ',', 1)),
     trim(split_part(linea, ',', 2)),

@@ -1,4 +1,4 @@
-# Volúmenes y datos locales de PostgreSQL y pgAdmin
+# Volumenes y datos locales
 postgres_data/
 pgadmin_data/
 *.log
@@ -13,3 +13,11 @@ Thumbs.db
 *.rar
 *.zip
 *.tar.gz
+*.dump
+roles_hito5.sql
+
+# Hito 5 - Node.js y seguridad
+node_modules/
+.env
+.env.*
+!.env.example

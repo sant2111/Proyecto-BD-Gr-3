@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblioteca - Grupo 3</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body class="pagina-login">
+
+    <main class="contenedor-login">
+
+        <div class="encabezado-login">
+            <div class="logo">📚</div>
+            <h1>Biblioteca</h1>
+            <p>Sistema de gestión bibliotecaria</p>
+            <span>Universidad del Valle - Grupo 3</span>
+        </div>
+
+        <hr>
+
+        <h2>Iniciar sesión</h2>
+
+        <form id="formLogin">
+
+            <label for="correo">Correo electrónico</label>
+
+            <input
+                type="email"
+                id="correo"
+                placeholder="usuario@biblioteca.com"
+                autocomplete="username"
+                required
+            >
+
+            <label for="contrasena">Contraseña</label>
+
+            <div class="campo-contrasena">
+                <input
+                    type="password"
+                    id="contrasena"
+                    placeholder="Ingrese su contraseña"
+                    autocomplete="current-password"
+                    required
+                >
+
+                <button
+                    type="button"
+                    id="mostrarContrasena"
+                    class="boton-mostrar"
+                    aria-label="Mostrar contraseña"
+                >👁</button>
+            </div>
+
+            <div id="mensaje" class="mensaje" role="alert"></div>
+
+            <button type="submit" id="botonLogin" class="boton-principal">
+                Iniciar sesión
+            </button>
+
+        </form>
+
+        <footer>
+            Proyecto integrador - Bases de Datos
+        </footer>
+
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/login.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,417 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblioteca - Grupo 3</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body class="pagina-login">
+
+    <main class="contenedor-login">
+
+        <div class="encabezado-login">
+            <div class="logo">📚</div>
+            <h1>Biblioteca</h1>
+            <p>Sistema de gestión bibliotecaria</p>
+            <span>Universidad del Valle - Grupo 3</span>
+        </div>
+
+        <hr>
+
+        <h2>Iniciar sesión</h2>
+
+        <form id="formLogin">
+
+            <label for="correo">Correo electrónico</label>
+
+            <input
+                type="email"
+                id="correo"
+                placeholder="usuario@biblioteca.com"
+                autocomplete="username"
+                required
+            >
+
+            <label for="contrasena">Contraseña</label>
+
+            <div class="campo-contrasena">
+                <input
+                    type="password"
+                    id="contrasena"
+                    placeholder="Ingrese su contraseña"
+                    autocomplete="current-password"
+                    required
+                >
+
+                <button
+                    type="button"
+                    id="mostrarContrasena"
+                    class="boton-mostrar"
+                    aria-label="Mostrar contraseña"
+                >👁</button>
+            </div>
+
+            <div id="mensaje" class="mensaje" role="alert"></div>
+
+            <button type="submit" id="botonLogin" class="boton-principal">
+                Iniciar sesión
+            </button>
+
+        </form>
+
+        <footer>
+            Proyecto integrador - Bases de Datos
+        </footer>
+
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/login.js"></script>
+
+</body>
+</html>
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #1e293b;
+    background-color: #f1f5f9;
+}
+
+.pagina-login {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: linear-gradient(135deg, #dbeafe, #f1f5f9);
+}
+
+.contenedor-login {
+    background-color: white;
+    width: 100%;
+    max-width: 430px;
+    padding: 35px;
+    border-radius: 16px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.12);
+}
+
+.encabezado-login {
+    text-align: center;
+}
+
+.logo {
+    font-size: 48px;
+    margin-bottom: 12px;
+}
+
+.encabezado-login h1 {
+    font-size: 32px;
+    color: #1e3a8a;
+    margin-bottom: 8px;
+}
+
+.encabezado-login p {
+    color: #64748b;
+    margin-bottom: 8px;
+}
+
+.encabezado-login span {
+    font-size: 13px;
+    color: #64748b;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid #e2e8f0;
+    margin: 25px 0;
+}
+
+h2 {
+    text-align: center;
+    font-size: 22px;
+    margin-bottom: 25px;
+}
+
+label {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 14px;
+    margin-bottom: 20px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px #dbeafe;
+}
+
+.campo-contrasena {
+    position: relative;
+}
+
+.campo-contrasena input {
+    padding-right: 45px;
+}
+
+.boton-mostrar {
+    position: absolute;
+    right: 12px;
+    top: 11px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: 17px;
+}
+
+.boton-principal {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 7px;
+    background-color: #1e40af;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.boton-principal:hover {
+    background-color: #1e3a8a;
+}
+
+.boton-principal:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.mensaje:empty {
+    display: none;
+}
+
+.mensaje {
+    padding: 12px;
+    margin-bottom: 15px;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.mensaje.error {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+
+.mensaje.exito {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+footer {
+    text-align: center;
+    font-size: 12px;
+    color: #64748b;
+    margin-top: 25px;
+}
+
+/* PANEL PRINCIPAL */
+
+.pagina-panel {
+    min-height: 100vh;
+    background-color: #f1f5f9;
+}
+
+.barra-superior {
+    min-height: 70px;
+    background-color: #172c45;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 25px;
+    gap: 15px;
+}
+
+.marca {
+    font-size: 21px;
+    font-weight: bold;
+}
+
+.informacion-usuario {
+    display: flex;
+    flex-direction: column;
+    text-align: right;
+    gap: 5px;
+}
+
+.informacion-usuario span {
+    font-size: 13px;
+    color: #cbd5e1;
+    text-transform: capitalize;
+}
+
+.estructura-panel {
+    display: flex;
+    min-height: calc(100vh - 70px);
+}
+
+.barra-lateral {
+    width: 240px;
+    flex-shrink: 0;
+    background-color: #223b55;
+    color: white;
+    padding: 20px 15px;
+    display: flex;
+    flex-direction: column;
+}
+
+.barra-lateral h3 {
+    font-size: 12px;
+    color: #94a3b8;
+    margin: 10px 10px 20px;
+}
+
+#menuPrincipal {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.opcion-menu {
+    background: transparent;
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 6px;
+    text-align: left;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.opcion-menu:hover,
+.opcion-menu.activa {
+    background-color: #416b92;
+}
+
+.boton-salir {
+    margin-top: auto;
+    background-color: #b91c1c;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 13px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.boton-salir:hover {
+    background-color: #991b1b;
+}
+
+.contenido-panel {
+    flex: 1;
+    min-width: 0;
+    padding: 30px;
+}
+
+.contenido-panel h1 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.subtitulo {
+    color: #64748b;
+    margin-bottom: 25px;
+}
+
+.banner {
+    background: linear-gradient(120deg, #1e3a8a, #2563eb);
+    color: white;
+    padding: 30px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+
+.banner h2 {
+    text-align: left;
+    margin-bottom: 12px;
+}
+
+.tarjetas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.tarjeta {
+    background-color: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 22px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
+}
+
+.tarjeta h3 {
+    margin-bottom: 12px;
+    color: #172c45;
+}
+
+.tarjeta p {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.boton-secundario {
+    background-color: #dbeafe;
+    color: #1e40af;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.boton-secundario:hover {
+    background-color: #bfdbfe;
+}
+
+@media (max-width: 700px) {
+
+    .estructura-panel {
+        flex-direction: column;
+    }
+
+    .barra-lateral {
+        width: 100%;
+    }
+
+    .boton-salir {
+        margin-top: 20px;
+    }
+
+    .contenido-panel {
+        padding: 20px;
+    }
+
+    .marca {
+        font-size: 16px;
+    }
+
+}

@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel - Biblioteca Grupo 3</title>
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="css/bibliotecario.css">
+    <link rel="stylesheet" href="css/administrador.css">
+    <link rel="stylesheet" href="css/auditor.css">
+</head>
+
+<body class="pagina-panel">
+
+    <header class="barra-superior">
+
+        <div class="marca">
+            📚 Biblioteca - Grupo 3
+        </div>
+
+        <div class="informacion-usuario">
+            <strong id="nombreUsuario"></strong>
+            <span id="rolUsuario"></span>
+        </div>
+
+    </header>
+
+    <div class="estructura-panel">
+
+        <aside class="barra-lateral">
+
+            <h3>MENÚ PRINCIPAL</h3>
+
+            <nav id="menuPrincipal"></nav>
+
+            <button id="salir" class="boton-salir">
+                Cerrar sesión
+            </button>
+
+        </aside>
+
+        <main class="contenido-panel">
+
+            <div id="contenido"></div>
+
+        </main>
+
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/lector.js"></script>
+    <script src="js/bibliotecario.js"></script>
+    <script src="js/administrador.js"></script>
+    <script src="js/auditor.js"></script>
+    <script src="js/panel.js"></script>
+
+</body>
+</html>
