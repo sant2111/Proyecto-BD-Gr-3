@@ -34,7 +34,9 @@ function gestionarTabla(config) {
             input.name = campo.nombre;
             input.type = campo.tipo || "text";
             input.required = Boolean(campo.requerido);
-            input.maxLength = campo.maxLength || 0;
+            if (campo.maxLength !== undefined) {
+            input.maxLength = campo.maxLength;
+             }
             input.min = campo.min ?? "";
             input.max = campo.max ?? "";
             input.pattern = campo.pattern || "";
@@ -67,7 +69,8 @@ function gestionarTabla(config) {
             const cuerpo = {};
 
             campos.forEach(campo => {
-                const valor = String(datos.get(campo.nombre) ?? "").trim();
+                const texto = String(datos.get(campo.nombre) ?? "");
+                const valor = campo.tipo === "password" ? texto : texto.trim();
 
                 if (campo.opcional && valor === "") return;
 

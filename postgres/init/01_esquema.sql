@@ -101,4 +101,20 @@ CREATE TABLE stg_lector (
 
 CREATE UNIQUE INDEX prestamo_abierto_uk ON prestamo(isbn,id_ejemplar) WHERE fecha_devolucion IS NULL;
 CREATE VIEW libro_disponibilidad AS SELECT l.isbn,l.titulo,l.autor,l.categoria,count(e.id_ejemplar)::integer AS ejemplares,count(p.id_prestamo)::integer AS prestados,(count(e.id_ejemplar)-count(p.id_prestamo))::integer AS disponibles FROM libro l LEFT JOIN ejemplar e ON e.isbn=l.isbn LEFT JOIN prestamo p ON p.isbn=e.isbn AND p.id_ejemplar=e.id_ejemplar AND p.fecha_devolucion IS NULL GROUP BY l.isbn;
+CREATE VIEW libro_disponibilidad AS
+SELECT
+    l.isbn,
+    l.titulo,
+    l.autor,
+    l.categoria,
+    COUNT(e.id_ejemplar)::integer AS ejemplares,
+    COUNT(p.id_prestamo)::integer AS prestados,
+    (COUNT(e.id_ejemplar)-COUNT(p.id_prestamo))::integer AS disponibles,
+    l.anio_publicacion
+FROM libro l
+LEFT JOIN ejemplar e ON e.isbn = l.isbn
+LEFT JOIN prestamo p ON p.isbn = e.isbn
+    AND p.id_ejemplar = e.id_ejemplar
+    AND p.fecha_devolucion IS NULL
+GROUP BY l.isbn;
 CREATE VIEW prestamo_con_estado AS SELECT p.*, CASE WHEN fecha_devolucion IS NOT NULL THEN 'devuelto' WHEN fecha_limite < CURRENT_DATE THEN 'en mora' ELSE 'activo' END AS estado FROM prestamo p;
