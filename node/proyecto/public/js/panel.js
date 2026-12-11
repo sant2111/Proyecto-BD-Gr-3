@@ -1,4 +1,3 @@
-
 const usuario = obtenerUsuario();
 const token = obtenerToken();
 
@@ -123,7 +122,6 @@ function mostrarInicio() {
 }
 
 // Cambiar de sección
-
 
 function mostrarSeccion(seccion) {
 
