@@ -1,0 +1,11 @@
+﻿biblioteca_api_gr3_prueba  | 
+biblioteca_api_gr3_prueba  | > biblioteca-api-gr3@1.0.0 start
+biblioteca_api_gr3_prueba  | > node app.js
+biblioteca_api_gr3_prueba  | 
+biblioteca_api_gr3_prueba  | Lector: conexion correcta - gr3_lector
+biblioteca_api_gr3_prueba  | Bibliotecario: conexion correcta - gr3_bibliotecario
+biblioteca_api_gr3_prueba  | Administrador: conexion correcta - gr3_administrador
+biblioteca_api_gr3_prueba  | Auditor: conexion correcta - gr3_auditor
+biblioteca_api_gr3_prueba  | Login: conexion correcta - gr3_login
+biblioteca_api_gr3_prueba  | API disponible en el puerto 3001
+biblioteca_api_gr3_prueba  | Documentacion: http://localhost:3001/docs

@@ -1,0 +1,183 @@
+﻿postgres_biblioteca_prueba  | The files belonging to this database system will be owned by user "postgres".
+postgres_biblioteca_prueba  | This user must also own the server process.
+postgres_biblioteca_prueba  | 
+postgres_biblioteca_prueba  | The database cluster will be initialized with locale "en_US.utf8".
+postgres_biblioteca_prueba  | The default database encoding has accordingly been set to "UTF8".
+postgres_biblioteca_prueba  | The default text search configuration will be set to "english".
+postgres_biblioteca_prueba  | 
+postgres_biblioteca_prueba  | Data page checksums are disabled.
+postgres_biblioteca_prueba  | 
+postgres_biblioteca_prueba  | fixing permissions on existing directory /var/lib/postgresql/data ... ok
+postgres_biblioteca_prueba  | creating subdirectories ... ok
+postgres_biblioteca_prueba  | selecting dynamic shared memory implementation ... posix
+postgres_biblioteca_prueba  | selecting default max_connections ... 100
+postgres_biblioteca_prueba  | selecting default shared_buffers ... 128MB
+postgres_biblioteca_prueba  | selecting default time zone ... UTC
+postgres_biblioteca_prueba  | creating configuration files ... ok
+postgres_biblioteca_prueba  | running bootstrap script ... ok
+postgres_biblioteca_prueba  | sh: locale: not found
+postgres_biblioteca_prueba  | 2026-12-10 22:47:57.904 UTC [35] WARNING:  no usable system locales were found
+postgres_biblioteca_prueba  | performing post-bootstrap initialization ... ok
+postgres_biblioteca_prueba  | initdb: warning: enabling "trust" authentication for local connections
+postgres_biblioteca_prueba  | initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+postgres_biblioteca_prueba  | syncing data to disk ... ok
+postgres_biblioteca_prueba  | 
+postgres_biblioteca_prueba  | 
+postgres_biblioteca_prueba  | Success. You can now start the database server using:
+postgres_biblioteca_prueba  | 
+postgres_biblioteca_prueba  |     pg_ctl -D /var/lib/postgresql/data -l logfile start
+postgres_biblioteca_prueba  | 
+postgres_biblioteca_prueba  | waiting for server to start....2026-12-10 22:47:58.394 UTC [41] LOG:  starting PostgreSQL 16.15 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+postgres_biblioteca_prueba  | 2026-12-10 22:47:58.396 UTC [41] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+postgres_biblioteca_prueba  | 2026-12-10 22:47:58.400 UTC [44] LOG:  database system was shut down at 2026-12-10 22:47:58 UTC
+postgres_biblioteca_prueba  | 2026-12-10 22:47:58.404 UTC [41] LOG:  database system is ready to accept connections
+postgres_biblioteca_prueba  |  done
+postgres_biblioteca_prueba  | server started
+postgres_biblioteca_prueba  | CREATE DATABASE
+postgres_biblioteca_prueba  | 
+postgres_biblioteca_prueba  | 
+postgres_biblioteca_prueba  | /usr/local/bin/docker-entrypoint.sh: running /docker-entrypoint-initdb.d/01_esquema.sql
+postgres_biblioteca_prueba  | CREATE SCHEMA
+postgres_biblioteca_prueba  | SET
+postgres_biblioteca_prueba  | CREATE TABLE
+postgres_biblioteca_prueba  | CREATE TABLE
+postgres_biblioteca_prueba  | CREATE TABLE
+postgres_biblioteca_prueba  | CREATE TABLE
+postgres_biblioteca_prueba  | CREATE TABLE
+postgres_biblioteca_prueba  | CREATE TABLE
+postgres_biblioteca_prueba  | CREATE TABLE
+postgres_biblioteca_prueba  | CREATE TABLE
+postgres_biblioteca_prueba  | CREATE TABLE
+postgres_biblioteca_prueba  | CREATE TABLE
+postgres_biblioteca_prueba  | CREATE INDEX
+postgres_biblioteca_prueba  | CREATE VIEW
+postgres_biblioteca_prueba  | CREATE VIEW
+postgres_biblioteca_prueba  | 
+postgres_biblioteca_prueba  | 
+postgres_biblioteca_prueba  | /usr/local/bin/docker-entrypoint.sh: running /docker-entrypoint-initdb.d/02_programacion.sql
+postgres_biblioteca_prueba  | CREATE PROCEDURE
+postgres_biblioteca_prueba  | CREATE FUNCTION
+postgres_biblioteca_prueba  | psql:/docker-entrypoint-initdb.d/02_programacion.sql:106: NOTICE:  trigger "validar_prestamo_antes_insertar" for relation "biblioteca.prestamo" does not exist, skipping
+postgres_biblioteca_prueba  | DROP TRIGGER
+postgres_biblioteca_prueba  | CREATE TRIGGER
+postgres_biblioteca_prueba  | 
+postgres_biblioteca_prueba  | 
+postgres_biblioteca_prueba  | /usr/local/bin/docker-entrypoint.sh: running /docker-entrypoint-initdb.d/03_seguridad.sql
+postgres_biblioteca_prueba  | SET
+postgres_biblioteca_prueba  | ALTER TABLE
+postgres_biblioteca_prueba  | ALTER TABLE
+postgres_biblioteca_prueba  | INSERT 0 4
+postgres_biblioteca_prueba  | CREATE PROCEDURE
+postgres_biblioteca_prueba  | REVOKE
+postgres_biblioteca_prueba  | CREATE FUNCTION
+postgres_biblioteca_prueba  | REVOKE
+postgres_biblioteca_prueba  | CREATE VIEW
+postgres_biblioteca_prueba  | CREATE VIEW
+postgres_biblioteca_prueba  | CREATE VIEW
+postgres_biblioteca_prueba  | CREATE VIEW
+postgres_biblioteca_prueba  | CREATE VIEW
+postgres_biblioteca_prueba  | REVOKE
+postgres_biblioteca_prueba  | CREATE VIEW
+postgres_biblioteca_prueba  | REVOKE
+postgres_biblioteca_prueba  | CREATE VIEW
+postgres_biblioteca_prueba  | REVOKE
+postgres_biblioteca_prueba  | ALTER PROCEDURE
+postgres_biblioteca_prueba  | ALTER PROCEDURE
+postgres_biblioteca_prueba  | REVOKE
+postgres_biblioteca_prueba  | REVOKE
+postgres_biblioteca_prueba  | 
+postgres_biblioteca_prueba  | 
+postgres_biblioteca_prueba  | /usr/local/bin/docker-entrypoint.sh: running /docker-entrypoint-initdb.d/04_roles.sql
+postgres_biblioteca_prueba  | DO
+postgres_biblioteca_prueba  | CREATE ROLE
+postgres_biblioteca_prueba  | CREATE ROLE
+postgres_biblioteca_prueba  | CREATE ROLE
+postgres_biblioteca_prueba  | CREATE ROLE
+postgres_biblioteca_prueba  | CREATE ROLE
+postgres_biblioteca_prueba  | REVOKE
+postgres_biblioteca_prueba  | REVOKE
+postgres_biblioteca_prueba  | REVOKE
+postgres_biblioteca_prueba  | REVOKE
+postgres_biblioteca_prueba  | GRANT
+postgres_biblioteca_prueba  | GRANT
+postgres_biblioteca_prueba  | ALTER DEFAULT PRIVILEGES
+postgres_biblioteca_prueba  | ALTER DEFAULT PRIVILEGES
+postgres_biblioteca_prueba  | ALTER DEFAULT PRIVILEGES
+postgres_biblioteca_prueba  | GRANT
+postgres_biblioteca_prueba  | GRANT
+postgres_biblioteca_prueba  | GRANT
+postgres_biblioteca_prueba  | GRANT
+postgres_biblioteca_prueba  | GRANT
+postgres_biblioteca_prueba  | GRANT
+postgres_biblioteca_prueba  | GRANT
+postgres_biblioteca_prueba  | GRANT
+postgres_biblioteca_prueba  | GRANT
+postgres_biblioteca_prueba  | GRANT
+postgres_biblioteca_prueba  | GRANT
+postgres_biblioteca_prueba  | GRANT
+postgres_biblioteca_prueba  | GRANT
+postgres_biblioteca_prueba  | GRANT
+postgres_biblioteca_prueba  | GRANT
+postgres_biblioteca_prueba  | GRANT
+postgres_biblioteca_prueba  | GRANT
+postgres_biblioteca_prueba  | GRANT
+postgres_biblioteca_prueba  | ALTER ROLE
+postgres_biblioteca_prueba  | ALTER ROLE
+postgres_biblioteca_prueba  | ALTER ROLE
+postgres_biblioteca_prueba  | ALTER ROLE
+postgres_biblioteca_prueba  | ALTER ROLE
+postgres_biblioteca_prueba  | 
+postgres_biblioteca_prueba  | 
+postgres_biblioteca_prueba  | /usr/local/bin/docker-entrypoint.sh: running /docker-entrypoint-initdb.d/05_cuentas.sql
+postgres_biblioteca_prueba  | SET
+postgres_biblioteca_prueba  | CREATE SEQUENCE
+postgres_biblioteca_prueba  | ALTER SEQUENCE
+postgres_biblioteca_prueba  | ALTER TABLE
+postgres_biblioteca_prueba  |  setval 
+postgres_biblioteca_prueba  | --------
+postgres_biblioteca_prueba  |       1
+postgres_biblioteca_prueba  | (1 row)
+postgres_biblioteca_prueba  | 
+postgres_biblioteca_prueba  | GRANT
+postgres_biblioteca_prueba  | psql:/docker-entrypoint-initdb.d/05_cuentas.sql:39: NOTICE:  constraint "usuario_contrasena_bcrypt_ck" of relation "usuario" does not exist, skipping
+postgres_biblioteca_prueba  | ALTER TABLE
+postgres_biblioteca_prueba  | ALTER TABLE
+postgres_biblioteca_prueba  | 
+postgres_biblioteca_prueba  | 
+postgres_biblioteca_prueba  | /usr/local/bin/docker-entrypoint.sh: running /docker-entrypoint-initdb.d/06_contrasenas.sh
+postgres_biblioteca_prueba  | ALTER ROLE
+postgres_biblioteca_prueba  | ALTER ROLE
+postgres_biblioteca_prueba  | ALTER ROLE
+postgres_biblioteca_prueba  | ALTER ROLE
+postgres_biblioteca_prueba  | ALTER ROLE
+postgres_biblioteca_prueba  | Contrase├▒as de los roles configuradas correctamente.
+postgres_biblioteca_prueba  | 
+postgres_biblioteca_prueba  | /usr/local/bin/docker-entrypoint.sh: running /docker-entrypoint-initdb.d/07_datos_prueba.sql
+postgres_biblioteca_prueba  | BEGIN
+postgres_biblioteca_prueba  | SET
+postgres_biblioteca_prueba  | CREATE EXTENSION
+postgres_biblioteca_prueba  | INSERT 0 2
+postgres_biblioteca_prueba  | INSERT 0 4
+postgres_biblioteca_prueba  | INSERT 0 3
+postgres_biblioteca_prueba  | INSERT 0 8
+postgres_biblioteca_prueba  | COMMIT
+postgres_biblioteca_prueba  | 
+postgres_biblioteca_prueba  | 
+postgres_biblioteca_prueba  | waiting for server to shut down....2026-12-10 22:47:59.529 UTC [41] LOG:  received fast shutdown request
+postgres_biblioteca_prueba  | 2026-12-10 22:47:59.531 UTC [41] LOG:  aborting any active transactions
+postgres_biblioteca_prueba  | 2026-12-10 22:47:59.532 UTC [41] LOG:  background worker "logical replication launcher" (PID 47) exited with exit code 1
+postgres_biblioteca_prueba  | 2026-12-10 22:47:59.532 UTC [42] LOG:  shutting down
+postgres_biblioteca_prueba  | 2026-12-10 22:47:59.533 UTC [42] LOG:  checkpoint starting: shutdown immediate
+postgres_biblioteca_prueba  | 2026-12-10 22:47:59.589 UTC [42] LOG:  checkpoint complete: wrote 1003 buffers (6.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.014 s, sync=0.038 s, total=0.058 s; sync files=346, longest=0.002 s, average=0.001 s; distance=4670 kB, estimate=4670 kB; lsn=0/1986C08, redo lsn=0/1986C08
+postgres_biblioteca_prueba  | 2026-12-10 22:47:59.593 UTC [41] LOG:  database system is shut down
+postgres_biblioteca_prueba  |  done
+postgres_biblioteca_prueba  | server stopped
+postgres_biblioteca_prueba  | 
+postgres_biblioteca_prueba  | PostgreSQL init process complete; ready for start up.
+postgres_biblioteca_prueba  | 
+postgres_biblioteca_prueba  | 2026-12-10 22:47:59.647 UTC [1] LOG:  starting PostgreSQL 16.15 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+postgres_biblioteca_prueba  | 2026-12-10 22:47:59.647 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+postgres_biblioteca_prueba  | 2026-12-10 22:47:59.647 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+postgres_biblioteca_prueba  | 2026-12-10 22:47:59.650 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+postgres_biblioteca_prueba  | 2026-12-10 22:47:59.653 UTC [72] LOG:  database system was shut down at 2026-12-10 22:47:59 UTC
+postgres_biblioteca_prueba  | 2026-12-10 22:47:59.657 UTC [1] LOG:  database system is ready to accept connections

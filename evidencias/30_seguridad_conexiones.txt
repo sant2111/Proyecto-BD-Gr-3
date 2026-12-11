@@ -1,0 +1,9 @@
+﻿      rolname      | almacenamiento 
+-------------------+----------------
+ gr3_administrador | SCRAM-SHA-256
+ gr3_auditor       | SCRAM-SHA-256
+ gr3_bibliotecario | SCRAM-SHA-256
+ gr3_lector        | SCRAM-SHA-256
+ gr3_login         | SCRAM-SHA-256
+(5 rows)
+

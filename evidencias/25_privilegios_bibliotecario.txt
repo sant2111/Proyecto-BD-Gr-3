@@ -1,0 +1,6 @@
+﻿SET
+   current_user    | rolsuper | rolcreaterole | rolcreatedb 
+-------------------+----------+---------------+-------------
+ gr3_bibliotecario | f        | f             | f
+(1 row)
+

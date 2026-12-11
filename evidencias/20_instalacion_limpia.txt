@@ -1,0 +1,4 @@
+﻿NAME                         IMAGE                       COMMAND                  SERVICE    CREATED              STATUS                        PORTS
+biblioteca_api_gr3_prueba    biblioteca-api-gr3-prueba   "docker-entrypoint.sÔÇª"   api        About a minute ago   Up About a minute             127.0.0.1:3002->3001/tcp
+pgadmin_biblioteca_prueba    dpage/pgadmin4:latest       "/entrypoint.sh"         pgadmin    About a minute ago   Up About a minute             127.0.0.1:5052->80/tcp
+postgres_biblioteca_prueba   postgres:16-alpine          "docker-entrypoint.sÔÇª"   postgres   About a minute ago   Up About a minute (healthy)   127.0.0.1:5434->5432/tcp

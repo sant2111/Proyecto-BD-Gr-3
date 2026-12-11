@@ -1,0 +1,11 @@
+﻿
+> biblioteca-api-gr3@1.0.0 start
+> node app.js
+
+Lector: conexion correcta - gr3_lector
+Bibliotecario: conexion correcta - gr3_bibliotecario
+Administrador: conexion correcta - gr3_administrador
+Auditor: conexion correcta - gr3_auditor
+Login: conexion correcta - gr3_login
+API disponible en el puerto 3001
+Documentacion: http://localhost:3001/docs

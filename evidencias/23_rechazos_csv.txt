@@ -1,0 +1,17 @@
+﻿SET
+                     archivo                     | linea |                   motivo                    
+-------------------------------------------------+-------+---------------------------------------------
+ /scripts/datos/libros_semilla_con_errores.csv   |     3 | t├¡tulo vac├¡o
+ /scripts/datos/libros_semilla_con_errores.csv   |     4 | a├▒o no num├®rico
+ /scripts/datos/libros_semilla_con_errores.csv   |     5 | a├▒o no num├®rico
+ /scripts/datos/libros_semilla_con_errores.csv   |     6 | tiene 7 columnas, se esperaban 6
+ /scripts/datos/libros_semilla_con_errores.csv   |     7 | autor vac├¡o
+ /scripts/datos/libros_semilla_con_errores.csv   |     8 | isbn vac├¡o
+ /scripts/datos/libros_semilla_con_errores.csv   |     9 | ejemplares negativo
+ /scripts/datos/lectores_semilla_con_errores.csv |     3 | correo vac├¡o
+ /scripts/datos/lectores_semilla_con_errores.csv |     4 | correo mal formado
+ /scripts/datos/lectores_semilla_con_errores.csv |     5 | tel├®fono no num├®rico o de longitud inv├ílida
+ /scripts/datos/lectores_semilla_con_errores.csv |     6 | documento vac├¡o
+ /scripts/datos/lectores_semilla_con_errores.csv |     7 | nombres vac├¡o
+(12 rows)
+

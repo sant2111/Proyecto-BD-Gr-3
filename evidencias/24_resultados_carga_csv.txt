@@ -1,0 +1,5 @@
+﻿ libros | ejemplares | lectores | rechazos 
+--------+------------+----------+----------
+     35 |        102 |       20 |       12
+(1 row)
+

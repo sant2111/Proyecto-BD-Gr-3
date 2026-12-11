@@ -1,0 +1,9 @@
+﻿      rolname      | rolsuper | rolcreaterole | rolcreatedb | rolcanlogin | rolbypassrls 
+-------------------+----------+---------------+-------------+-------------+--------------
+ gr3_administrador | f        | f             | f           | t           | f
+ gr3_auditor       | f        | f             | f           | t           | f
+ gr3_bibliotecario | f        | f             | f           | t           | f
+ gr3_lector        | f        | f             | f           | t           | f
+ gr3_login         | f        | f             | f           | t           | f
+(5 rows)
+

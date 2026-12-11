@@ -1,0 +1,140 @@
+﻿Pager usage is off.
+BEGIN
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+===== PRUEBAS DEL LECTOR =====
+SET
+     isbn      |           titulo           |     autor      |  categoria   | ejemplares | prestados | disponibles 
+---------------+----------------------------+----------------+--------------+------------+-----------+-------------
+ 9780131103627 | Lenguaje de programacion C | Dennis Ritchie | Programacion |          1 |         0 |           1
+(1 row)
+
+ id_prestamo | isbn | titulo | fecha_prestamo | fecha_limite | fecha_devolucion | estado 
+-------------+------+--------+----------------+--------------+------------------+--------
+(0 rows)
+
+SAVEPOINT
+ROLLBACK
+docker : psql:/tmp/pruebas-roles.sql:53: ERROR:  permission denied for table prestamo
+En línea: 1 Carácter: 1
++ docker exec postgres_biblioteca psql -U curso -d curso -f /tmp/prueba ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (psql:/tmp/prueb... table prestamo:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+SAVEPOINT
+psql:/tmp/pruebas-roles.sql:62: ERROR:  permission denied for table libro
+ROLLBACK
+RESET
+===== PRUEBAS DEL BIBLIOTECARIO =====
+SET
+ documento  | nombres | apellidos |      correo      |  telefono  
+------------+---------+-----------+------------------+------------
+ 1234567890 | Juan    | Perez     | juan@ejemplo.com | 3001234567
+(1 row)
+
+CALL
+ id_prestamo | documento  |     isbn      | id_ejemplar | fecha_prestamo | fecha_limite | fecha_devolucion | estado 
+-------------+------------+---------------+-------------+----------------+--------------+------------------+--------
+           4 | 1234567890 | 9780131103627 |           1 | 2026-12-10     | 2026-12-24   |                  | activo
+(1 row)
+
+     isbn      |           titulo           |     autor      |  categoria   | ejemplares | prestados | disponibles 
+---------------+----------------------------+----------------+--------------+------------+-----------+-------------
+ 9780131103627 | Lenguaje de programacion C | Dennis Ritchie | Programacion |          1 |         1 |           0
+(1 row)
+
+SAVEPOINT
+ROLLBACK
+psql:/tmp/pruebas-roles.sql:104: ERROR:  El ejemplar 1 del libro 9780131103627 ya est├í prestado
+CONTEXT:  PL/pgSQL function registrar_prestamo(character varying,character varying,integer) line 28 at RAISE
+CALL
+ id_prestamo | documento  |     isbn      | id_ejemplar | fecha_prestamo | fecha_limite | fecha_devolucion |  estado  
+-------------+------------+---------------+-------------+----------------+--------------+------------------+----------
+           4 | 1234567890 | 9780131103627 |           1 | 2026-12-10     | 2026-12-24   | 2026-12-10       | devuelto
+(1 row)
+
+     isbn      |           titulo           |     autor      |  categoria   | ejemplares | prestados | disponibles 
+---------------+----------------------------+----------------+--------------+------------+-----------+-------------
+ 9780131103627 | Lenguaje de programacion C | Dennis Ritchie | Programacion |          1 |         0 |           1
+(1 row)
+
+SAVEPOINT
+psql:/tmp/pruebas-roles.sql:129: ERROR:  permission denied for view reporte_libros_prestados
+ROLLBACK
+SAVEPOINT
+psql:/tmp/pruebas-roles.sql:137: ERROR:  permission denied for view cuentas_lectores
+ROLLBACK
+SAVEPOINT
+ROLLBACK
+psql:/tmp/pruebas-roles.sql:146: ERROR:  permission denied for table prestamo
+RESET
+===== PRUEBAS DEL ADMINISTRADOR =====
+SET
+ id_rol |   tipo_rol    
+--------+---------------
+      1 | lector
+      2 | bibliotecario
+      3 | administrador
+      4 | auditor
+(4 rows)
+
+ id_usuario | correo | nombre | activo 
+------------+--------+--------+--------
+(0 rows)
+
+SAVEPOINT
+psql:/tmp/pruebas-roles.sql:174: ERROR:  permission denied for view cuentas_bibliotecarios
+ROLLBACK
+SAVEPOINT
+psql:/tmp/pruebas-roles.sql:182: ERROR:  permission denied for table libro
+ROLLBACK
+RESET
+===== PRUEBAS DEL AUDITOR =====
+SET
+     isbn      |           titulo           |     autor      | total_prestamos 
+---------------+----------------------------+----------------+-----------------
+ 9780131103627 | Lenguaje de programacion C | Dennis Ritchie |               1
+(1 row)
+
+ documento  | nombres | apellidos | prestamos_completados 
+------------+---------+-----------+-----------------------
+ 1234567890 | Juan    | Perez     |                     1
+(1 row)
+
+ documento | nombres | apellidos | id_prestamo | titulo | fecha_prestamo | fecha_limite | dias_mora 
+-----------+---------+-----------+-------------+--------+----------------+--------------+-----------
+(0 rows)
+
+ documento | nombres | apellidos | correo | telefono | prestamos_en_mora 
+-----------+---------+-----------+--------+----------+-------------------
+(0 rows)
+
+SAVEPOINT
+psql:/tmp/pruebas-roles.sql:210: ERROR:  permission denied for table prestamo
+ROLLBACK
+SAVEPOINT
+psql:/tmp/pruebas-roles.sql:218: ERROR:  permission denied for table usuario
+ROLLBACK
+RESET
+===== PRUEBAS DEL LOGIN =====
+SET
+ id_usuario | correo | tipo_rol | activo 
+------------+--------+----------+--------
+(0 rows)
+
+ has_column_privilege 
+----------------------
+ t
+(1 row)
+
+SAVEPOINT
+ROLLBACK
+psql:/tmp/pruebas-roles.sql:251: ERROR:  permission denied for table usuario
+SAVEPOINT
+psql:/tmp/pruebas-roles.sql:259: ERROR:  permission denied for table libro
+ROLLBACK
+RESET
+ROLLBACK
+===== FIN DE LAS PRUEBAS =====
