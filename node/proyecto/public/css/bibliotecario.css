@@ -1,0 +1,99 @@
+/* Tablas de gestión: tarjeta y acabado visual de los reportes */
+.tabla-card {
+    margin-top: 22px;
+    padding: 22px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.07);
+}
+
+.tabla-scroll {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.tabla-datos {
+    width: 100%;
+    min-width: 620px;
+    border-collapse: collapse;
+    color: #334155;
+    font-size: 14px;
+}
+
+.tabla-datos th {
+    padding: 14px 16px;
+    background: #f8fafc;
+    color: #334155;
+    font-weight: 700;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.tabla-datos td {
+    padding: 14px 16px;
+    border-bottom: 1px solid #e2e8f0;
+    vertical-align: middle;
+}
+
+.tabla-datos tbody tr:hover {
+    background: #f8fafc;
+}
+
+.boton-nuevo-registro,
+.tabla-datos button,
+.contenido-panel form button {
+    margin: 6px 6px 6px 0;
+    padding: 10px 16px;
+    border: 0;
+    border-radius: 7px;
+    background: #dbeafe;
+    color: #1e40af;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.boton-nuevo-registro:hover,
+.tabla-datos button:hover,
+.contenido-panel form button:hover {
+    background: #bfdbfe;
+}
+
+.tabla-datos .boton-peligro {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.tabla-datos .boton-peligro:hover {
+    background: #fecaca;
+}
+
+.contenido-panel form {
+    margin-top: 18px;
+    padding: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 12px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+}
+
+.contenido-panel form label {
+    min-width: 190px;
+    flex: 1 1 190px;
+    margin: 0;
+}
+
+.contenido-panel form input {
+    display: block;
+    width: 100%;
+    margin: 8px 0 0;
+}
+
+@media (max-width: 700px) {
+    .tabla-card {
+        padding: 12px;
+    }
+}
