@@ -1,4 +1,3 @@
-
 const usuario = obtenerUsuario();
 const token = obtenerToken();
 
@@ -124,7 +123,6 @@ function mostrarInicio() {
 
 // Cambiar de sección
 
-
 function mostrarSeccion(seccion) {
 
     const botones = document.querySelectorAll(".opcion-menu");
@@ -218,36 +216,6 @@ function mostrarSeccion(seccion) {
             contenido.textContent = "Sección no disponible.";
 
     }
-
-}
-;
-
-    if (seccion === "inicio") {
-
-        mostrarInicio();
-        return;
-
-    }
-
-    const opcion = menus[usuario.rol].find(function (item) {
-        return item.id === seccion;
-    });
-
-    if (!opcion) {
-        contenido.textContent = "Acceso no autorizado.";
-        return;
-    }
-
-    contenido.innerHTML = `
-        <h1 id="tituloSeccion"></h1>
-
-        <div class="tarjeta">
-            <p>Módulo pendiente de implementación.</p>
-        </div>
-    `;
-
-    document.getElementById("tituloSeccion").textContent =
-        opcion.nombre;
 
 }
 
