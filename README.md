@@ -137,7 +137,7 @@ Las pruebas SQL de permisos están en `postgres/scripts/pruebas-roles.sql`. Ejec
 - [Capturas Hito 4](evidencias/hito4/)
 - [Matriz de permisos Hito 5](docs/matriz-permisos-hito5.md)
 - [Verificación Hito 6](docs/verificacion-hito6-admin-auditor.md)
-- [Presentación final](presentacion_final.pptx)
+- [Presentación final](Sustentacion%20Proyecto%20Biblioteca%20Grupo3.pptx)
 - [Directorio de evidencias](evidencias/)
 
 En el Hito 4 se verificaron los préstamos válidos, el plazo de 14 días, el rechazo de ejemplares ocupados, lectores en mora, cuarto préstamo abierto y referencias inexistentes. La prueba histórica se realizó en `biblioteca_hito4_prueba`, con 20 lectores, 32 libros y 94 ejemplares. El script `pruebas-programacion.sql` reinicia préstamos y está restringido a esa base de pruebas.
