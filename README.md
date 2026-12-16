@@ -1,8 +1,8 @@
-# Sistema de Gestión de Biblioteca — Proyecto Integrador
+﻿# Sistema de Gestión de Biblioteca — Proyecto Integrador
 
 **Curso 750006C Bases de Datos · Universidad del Valle · Grupo 3**
 
-Sistema de gestión de libros, ejemplares, lectores, préstamos, devoluciones y reportes. Hito 5: seguridad, API REST e interfaz gráfica por perfiles.
+Sistema de gestión de libros, ejemplares, lectores, préstamos, devoluciones y reportes. Hito 6: seguridad, API REST, interfaz gráfica por perfiles y verificación final.
 
 ## Arquitectura
 
@@ -136,6 +136,8 @@ Las pruebas SQL de permisos están en `postgres/scripts/pruebas-roles.sql`. Ejec
 - [Verificación Hito 4](evidencias/10_verificacion_hito4.txt)
 - [Capturas Hito 4](evidencias/hito4/)
 - [Matriz de permisos Hito 5](docs/matriz-permisos-hito5.md)
+- [Verificación Hito 6](docs/verificacion-hito6-admin-auditor.md)
+- [Presentación final](presentacion_final.pptx)
 - [Directorio de evidencias](evidencias/)
 
 En el Hito 4 se verificaron los préstamos válidos, el plazo de 14 días, el rechazo de ejemplares ocupados, lectores en mora, cuarto préstamo abierto y referencias inexistentes. La prueba histórica se realizó en `biblioteca_hito4_prueba`, con 20 lectores, 32 libros y 94 ejemplares. El script `pruebas-programacion.sql` reinicia préstamos y está restringido a esa base de pruebas.
@@ -149,3 +151,4 @@ docker compose down
 ```
 
 No usar `docker compose down -v` si se desean conservar los datos.
+
