@@ -1,417 +1,570 @@
-function gestionarTabla(config) {
+﻿function bibElemento(tipo, texto = "") {
+    const elemento = document.createElement(tipo);
+    elemento.textContent = texto;
+    return elemento;
+}
+
+function bibBoton(texto, accion) {
+    const boton = bibElemento("button", texto);
+    boton.type = "button";
+    boton.className = "bib-boton";
+    boton.addEventListener("click", accion);
+    return boton;
+}
+
+function bibModulo(titulo) {
     contenido.replaceChildren();
 
-    const titulo = document.createElement("h1");
-    titulo.textContent = config.titulo;
-    contenido.appendChild(titulo);
+    const modulo = bibElemento("section");
+    modulo.className = "bib-modulo";
 
-    const mensaje = document.createElement("p");
-    const formularioContenedor = document.createElement("div");
-    const tarjetaTabla = document.createElement("section");
-    tarjetaTabla.className = "tabla-card";
-    const tablaContenedor = document.createElement("div");
-    tablaContenedor.className = "tabla-scroll";
-    tarjetaTabla.appendChild(tablaContenedor);
+    const encabezado = bibElemento("h1", titulo);
+    const mensaje = bibElemento("p");
+    const formulario = bibElemento("div");
+    const resultado = bibElemento("div");
 
-    contenido.append(mensaje, formularioContenedor, tarjetaTabla);
+    resultado.className = "bib-resultado";
 
-    function mostrarMensaje(texto) {
-        mensaje.textContent = texto;
+    modulo.append(encabezado, mensaje, formulario, resultado);
+    contenido.appendChild(modulo);
+
+    return { modulo, mensaje, formulario, resultado };
+}
+
+function bibMensaje(mensaje, texto, error = false) {
+    mensaje.textContent = texto;
+    mensaje.className = error ? "bib-error" : "bib-exito";
+}
+
+function bibTabla(destino, datos, columnas, acciones = []) {
+    destino.replaceChildren();
+
+    if (!datos.length) {
+        destino.textContent = "No hay registros.";
+        return;
     }
 
-    function abrirFormulario(item = null) {
-        const campos = item ? config.camposEditar : config.camposCrear;
-        if (!campos) return;
+    const tabla = bibElemento("table");
+    tabla.className = "bib-tabla";
 
-        formularioContenedor.replaceChildren();
-        const formulario = document.createElement("form");
+    const encabezado = tabla.createTHead().insertRow();
+
+    columnas.forEach(campo => {
+        encabezado.appendChild(
+            bibElemento("th", campo.replace(/_/g, " "))
+        );
+    });
+
+    if (acciones.length) {
+        encabezado.appendChild(bibElemento("th", "Acciones"));
+    }
+
+    const cuerpo = tabla.createTBody();
+
+    datos.forEach(registro => {
+        const fila = cuerpo.insertRow();
+
+        columnas.forEach(campo => {
+            let valor = registro[campo];
+
+            if (valor === true) valor = "Si";
+            else if (valor === false) valor = "No";
+            else if (valor == null) valor = "-";
+            else if (campo.startsWith("fecha")) {
+                valor = String(valor).substring(0, 10);
+            }
+
+            fila.insertCell().textContent = valor;
+        });
+
+        if (acciones.length) {
+            const celda = fila.insertCell();
+
+            acciones.forEach(accion => {
+                celda.appendChild(
+                    bibBoton(accion.texto, () => accion.ejecutar(registro))
+                );
+            });
+        }
+    });
+
+    destino.appendChild(tabla);
+}
+
+function bibFormulario(destino, campos, valores, guardar) {
+    destino.replaceChildren();
+
+    const formulario = bibElemento("form");
+    formulario.className = "bib-formulario";
+
+    const entradas = {};
+
+    campos.forEach(campo => {
+        const etiqueta = bibElemento("label", campo.etiqueta);
+        const entrada = bibElemento("input");
+
+        entrada.type = campo.tipo || "text";
+        entrada.name = campo.nombre;
+        entrada.required = !campo.opcional;
+        entrada.value = valores[campo.nombre] ?? "";
+
+        if (campo.patron) entrada.pattern = campo.patron;
+        if (campo.min !== undefined) entrada.min = campo.min;
+        if (campo.max !== undefined) entrada.max = campo.max;
+        if (campo.longitud) entrada.maxLength = campo.longitud;
+        if (campo.minLongitud) entrada.minLength = campo.minLongitud;
+
+        if (campo.tipo === "password") {
+            entrada.autocomplete = "new-password";
+        }
+
+        entradas[campo.nombre] = entrada;
+
+        etiqueta.appendChild(entrada);
+        formulario.appendChild(etiqueta);
+    });
+
+    const boton = bibElemento("button", "Guardar");
+    boton.type = "submit";
+    boton.className = "bib-boton";
+
+    formulario.appendChild(boton);
+
+    formulario.appendChild(
+        bibBoton("Cancelar", () => destino.replaceChildren())
+    );
+
+    formulario.addEventListener("submit", async evento => {
+        evento.preventDefault();
+
+        const datos = {};
 
         campos.forEach(campo => {
-            const etiqueta = document.createElement("label");
-            etiqueta.textContent = campo.etiqueta + " ";
+            const valor = entradas[campo.nombre].value;
 
-            const input = document.createElement("input");
-            input.name = campo.nombre;
-            input.type = campo.tipo || "text";
-            input.required = Boolean(campo.requerido);
-            if (campo.maxLength !== undefined) {
-            input.maxLength = campo.maxLength;
-             }
-            input.min = campo.min ?? "";
-            input.max = campo.max ?? "";
-            input.pattern = campo.pattern || "";
-            input.value = item?.[campo.nombre] ?? campo.valorInicial ?? "";
+            if (campo.opcional && !valor) return;
 
-            if (campo.soloLectura) input.readOnly = true;
-
-            etiqueta.appendChild(input);
-            formulario.appendChild(etiqueta);
-            formulario.appendChild(document.createElement("br"));
+            datos[campo.nombre] = campo.tipo === "number"
+                ? Number(valor)
+                : campo.tipo === "password"
+                    ? valor
+                    : valor.trim();
         });
 
-        const guardar = document.createElement("button");
-        guardar.type = "submit";
-        guardar.textContent = item ? "Guardar cambios" : "Registrar";
-        formulario.appendChild(guardar);
-
-        const cancelar = document.createElement("button");
-        cancelar.type = "button";
-        cancelar.textContent = "Cancelar";
-        cancelar.addEventListener("click", () => {
-            formularioContenedor.replaceChildren();
-        });
-        formulario.appendChild(cancelar);
-
-        formulario.addEventListener("submit", async evento => {
-            evento.preventDefault();
-
-            const datos = new FormData(formulario);
-            const cuerpo = {};
-
-            campos.forEach(campo => {
-                const texto = String(datos.get(campo.nombre) ?? "");
-                const valor = campo.tipo === "password" ? texto : texto.trim();
-
-                if (campo.opcional && valor === "") return;
-
-                cuerpo[campo.nombre] =
-                    campo.tipo === "number" ? Number(valor) : valor;
-            });
-
-            try {
-                const resultado = item
-                    ? await config.actualizar(item, cuerpo)
-                    : await config.crear(cuerpo);
-
-                mostrarMensaje(resultado?.mensaje || "Guardado correctamente.");
-                formularioContenedor.replaceChildren();
-                await cargarDatos();
-            } catch (error) {
-                mostrarMensaje(error.message);
-            }
-        });
-
-        formularioContenedor.appendChild(formulario);
-    }
-
-    if (config.camposCrear) {
-        const botonNuevo = document.createElement("button");
-        botonNuevo.type = "button";
-        botonNuevo.className = "boton-nuevo-registro";
-        botonNuevo.textContent = config.textoNuevo || "Nuevo";
-        botonNuevo.addEventListener("click", () => abrirFormulario());
-        contenido.insertBefore(botonNuevo, mensaje);
-    }
-
-    function dibujarTabla(filas) {
-        tablaContenedor.replaceChildren();
-
-        if (!filas.length) {
-            tablaContenedor.textContent = config.vacio || "No hay registros.";
-            return;
-        }
-
-        const tabla = document.createElement("table");
-        tabla.className = "tabla-datos";
-        const encabezado = tabla.createTHead().insertRow();
-
-        config.columnas.forEach(columna => {
-            const celda = document.createElement("th");
-            celda.textContent = columna.titulo;
-            encabezado.appendChild(celda);
-        });
-
-        if (config.actualizar || config.eliminar || config.accion) {
-            const celda = document.createElement("th");
-            celda.textContent = "Acciones";
-            encabezado.appendChild(celda);
-        }
-
-        const cuerpo = tabla.createTBody();
-
-        filas.forEach(fila => {
-            const tr = cuerpo.insertRow();
-
-            config.columnas.forEach(columna => {
-                const celda = tr.insertCell();
-                const valor = fila[columna.campo];
-
-                celda.textContent = columna.formatear
-                    ? columna.formatear(valor, fila)
-                    : valor ?? "—";
-            });
-
-            if (config.actualizar || config.eliminar || config.accion) {
-                const acciones = tr.insertCell();
-
-                if (config.actualizar) {
-                    const editar = document.createElement("button");
-                    editar.type = "button";
-                    editar.className = "boton-accion";
-                    editar.textContent = "Editar";
-                    editar.addEventListener("click", () => abrirFormulario(fila));
-                    acciones.appendChild(editar);
-                }
-
-                if (config.eliminar) {
-                    const eliminar = document.createElement("button");
-                    eliminar.type = "button";
-                    eliminar.className = "boton-accion boton-peligro";
-                    eliminar.textContent = config.textoEliminar || "Eliminar";
-                    eliminar.addEventListener("click", async () => {
-                        if (!window.confirm("¿Confirmas esta acción?")) return;
-
-                        try {
-                            const resultado = await config.eliminar(fila);
-                            mostrarMensaje(
-                                resultado?.mensaje || "Acción realizada."
-                            );
-                            await cargarDatos();
-                        } catch (error) {
-                            mostrarMensaje(error.message);
-                        }
-                    });
-                    acciones.appendChild(eliminar);
-                }
-
-                if (config.accion) {
-                    config.accion(fila, acciones, cargarDatos, mostrarMensaje);
-                }
-            }
-        });
-
-        tablaContenedor.appendChild(tabla);
-    }
-
-    async function cargarDatos() {
-        tablaContenedor.textContent = "Cargando...";
+        boton.disabled = true;
 
         try {
-            const filas = await config.cargar();
-            dibujarTabla(filas);
+            await guardar(datos);
+        } finally {
+            boton.disabled = false;
+        }
+    });
+
+    destino.appendChild(formulario);
+}
+
+function bibCampo(nombre, etiqueta, opciones = {}) {
+    return { nombre, etiqueta, ...opciones };
+}
+
+function bibCRUD(config) {
+    const vista = bibModulo(config.titulo);
+
+    async function cargar() {
+        try {
+            const datos = await peticionAPI(config.lista);
+
+            if (vista.modulo.isConnected) {
+                bibTabla(
+                    vista.resultado,
+                    datos,
+                    config.columnas,
+                    acciones
+                );
+            }
         } catch (error) {
-            tablaContenedor.textContent = "Error: " + error.message;
+            bibMensaje(vista.mensaje, error.message, true);
         }
     }
 
-    cargarDatos();
+    async function guardar(ruta, metodo, datos) {
+        try {
+            const respuesta = await peticionAPI(ruta, metodo, datos);
+
+            vista.formulario.replaceChildren();
+
+            bibMensaje(
+                vista.mensaje,
+                respuesta.mensaje || "Operacion correcta"
+            );
+
+            await cargar();
+
+        } catch (error) {
+            bibMensaje(vista.mensaje, error.message, true);
+        }
+    }
+
+    const acciones = [
+        {
+            texto: "Editar",
+            ejecutar: registro => {
+                bibFormulario(
+                    vista.formulario,
+                    config.editar,
+                    registro,
+                    datos => guardar(
+                        config.ruta(registro),
+                        "PUT",
+                        datos
+                    )
+                );
+            }
+        },
+        {
+            texto: config.textoEliminar || "Eliminar",
+            ejecutar: async registro => {
+                if (!confirm("Confirma esta operacion?")) return;
+
+                await guardar(
+                    config.ruta(registro),
+                    "DELETE",
+                    null
+                );
+            }
+        }
+    ];
+
+    vista.modulo.insertBefore(
+        bibBoton("Nuevo registro", () => {
+            bibFormulario(
+                vista.formulario,
+                config.crear,
+                config.valores || {},
+                datos => guardar(config.base, "POST", datos)
+            );
+        }),
+        vista.formulario
+    );
+
+    cargar();
 }
+
+// ==========================================
+// 1. GESTION DE LIBROS
+// ==========================================
 
 function gestionarLibros() {
-    gestionarTabla({
-        titulo: "Gestión de libros",
-        textoNuevo: "Registrar libro",
-        cargar: () => peticionAPI("/libros/"),
+
+    const campos = [
+        bibCampo("titulo", "Titulo", { longitud: 200 }),
+        bibCampo("autor", "Autor", { longitud: 120 }),
+        bibCampo("categoria", "Categoria", { longitud: 40 }),
+        bibCampo("anio_publicacion", "Anio de publicacion", {
+            tipo: "number", min: 1450, max: 2100
+        })
+    ];
+
+    bibCRUD({
+        titulo: "Gestion de libros",
+        base: "/libros",
+        lista: "/libros",
+        ruta: libro => "/libros/" + encodeURIComponent(libro.isbn),
         columnas: [
-            { campo: "isbn", titulo: "ISBN" },
-            { campo: "titulo", titulo: "Título" },
-            { campo: "autor", titulo: "Autor" },
-            { campo: "categoria", titulo: "Categoría" },
-            { campo: "ejemplares", titulo: "Ejemplares" },
-            { campo: "disponibles", titulo: "Disponibles" }
+            "isbn", "titulo", "autor", "categoria",
+            "ejemplares", "prestados", "disponibles"
         ],
-        camposCrear: [
-            { nombre: "isbn", etiqueta: "ISBN (13 dígitos)", requerido: true, pattern: "[0-9]{13}", maxLength: 13 },
-            { nombre: "titulo", etiqueta: "Título", requerido: true, maxLength: 200 },
-            { nombre: "autor", etiqueta: "Autor", requerido: true, maxLength: 120 },
-            { nombre: "categoria", etiqueta: "Categoría", requerido: true, maxLength: 40 },
-            { nombre: "anio_publicacion", etiqueta: "Año", tipo: "number", requerido: true, min: 1450, max: 2100 }
+        crear: [
+            bibCampo("isbn", "ISBN", { patron: "[0-9]{13}" }),
+            ...campos
         ],
-        camposEditar: [
-            { nombre: "titulo", etiqueta: "Título", requerido: true, maxLength: 200 },
-            { nombre: "autor", etiqueta: "Autor", requerido: true, maxLength: 120 },
-            { nombre: "categoria", etiqueta: "Categoría", requerido: true, maxLength: 40 },
-            { nombre: "anio_publicacion", etiqueta: "Año", tipo: "number", requerido: true, min: 1450, max: 2100 }
-        ],
-        crear: libro => peticionAPI("/libros/", "POST", libro),
-        actualizar: (libro, datos) =>
-            peticionAPI("/libros/" + encodeURIComponent(libro.isbn), "PUT", datos),
-        eliminar: libro =>
-            peticionAPI("/libros/" + encodeURIComponent(libro.isbn), "DELETE")
+        editar: campos
     });
 }
 
-function gestionarEjemplares() {
-    gestionarTabla({
-        titulo: "Gestión de ejemplares",
-        textoNuevo: "Registrar ejemplar",
-        cargar: async () => {
-            const libros = await peticionAPI("/libros/");
-            const listas = await Promise.all(
-                libros.map(libro => peticionAPI(
-                    "/ejemplares/" + encodeURIComponent(libro.isbn)
-                ))
+// ==========================================
+// 2. GESTION DE EJEMPLARES
+// ==========================================
+
+async function gestionarEjemplares() {
+
+    const vista = bibModulo("Gestion de ejemplares");
+
+    try {
+        const libros = await peticionAPI("/libros");
+
+        if (!vista.modulo.isConnected) return;
+
+        const selector = bibElemento("select");
+
+        selector.appendChild(
+            new Option("Seleccione un libro", "")
+        );
+
+        libros.forEach(libro => {
+            selector.appendChild(
+                new Option(libro.titulo + " - " + libro.isbn, libro.isbn)
             );
-            return listas.flat();
-        },
-        columnas: [
-            { campo: "isbn", titulo: "ISBN" },
-            { campo: "id_ejemplar", titulo: "N.º ejemplar" },
-            { campo: "tipo", titulo: "Tipo" },
-            {
-                campo: "disponible",
-                titulo: "Disponible",
-                formatear: valor => valor ? "Sí" : "No"
-            }
-        ],
-        camposCrear: [
-            { nombre: "isbn", etiqueta: "ISBN (13 dígitos)", requerido: true, pattern: "[0-9]{13}", maxLength: 13 },
-            { nombre: "id_ejemplar", etiqueta: "Número de ejemplar", tipo: "number", requerido: true, min: 1 },
-            { nombre: "tipo", etiqueta: "Tipo", requerido: true, maxLength: 255 }
-        ],
-        camposEditar: [
-            { nombre: "tipo", etiqueta: "Tipo", requerido: true, maxLength: 255 }
-        ],
-        crear: ejemplar => peticionAPI("/ejemplares/", "POST", ejemplar),
-        actualizar: (ejemplar, datos) =>
-            peticionAPI(
-                `/ejemplares/${encodeURIComponent(ejemplar.isbn)}/${ejemplar.id_ejemplar}`,
-                "PUT",
-                datos
-            ),
-        eliminar: ejemplar =>
-            peticionAPI(
-                `/ejemplares/${encodeURIComponent(ejemplar.isbn)}/${ejemplar.id_ejemplar}`,
-                "DELETE"
-            )
-    });
+        });
+
+        vista.formulario.appendChild(selector);
+
+        vista.formulario.appendChild(
+            bibBoton("Consultar ejemplares", () => {
+                if (!selector.value) {
+                    bibMensaje(vista.mensaje, "Seleccione un libro", true);
+                    return;
+                }
+
+                bibEjemplares(selector.value);
+            })
+        );
+
+    } catch (error) {
+        bibMensaje(vista.mensaje, error.message, true);
+    }
 }
+
+function bibEjemplares(isbn) {
+
+    const tipo = bibCampo("tipo", "Tipo de ejemplar", {
+        longitud: 255
+    });
+
+    bibCRUD({
+        titulo: "Ejemplares del libro " + isbn,
+        base: "/ejemplares",
+        lista: "/ejemplares/" + encodeURIComponent(isbn),
+        ruta: ejemplar => "/ejemplares/" +
+            encodeURIComponent(isbn) + "/" + ejemplar.id_ejemplar,
+        columnas: ["isbn", "id_ejemplar", "tipo", "disponible"],
+        crear: [
+            bibCampo("isbn", "ISBN", { patron: "[0-9]{13}" }),
+            bibCampo("id_ejemplar", "Identificador", {
+                tipo: "number", min: 1, max: 2147483647
+            }),
+            tipo
+        ],
+        valores: { isbn },
+        editar: [tipo]
+    });
+
+    contenido.appendChild(
+        bibBoton("Volver a libros", gestionarEjemplares)
+    );
+}
+
+// ==========================================
+// 3. GESTION DE LECTORES
+// ==========================================
 
 function gestionarLectores() {
-    gestionarTabla({
-        titulo: "Gestión de lectores",
-        textoNuevo: "Registrar lector",
-        cargar: () => peticionAPI("/lectores/"),
+
+    const campos = [
+        bibCampo("nombres", "Nombres", { longitud: 100 }),
+        bibCampo("apellidos", "Apellidos", { longitud: 100 }),
+        bibCampo("correo", "Correo", {
+            tipo: "email", longitud: 255
+        }),
+        bibCampo("telefono", "Telefono", {
+            patron: "[0-9]{7,15}"
+        })
+    ];
+
+    bibCRUD({
+        titulo: "Gestion de lectores",
+        base: "/lectores",
+        lista: "/lectores",
+        ruta: lector => "/lectores/" +
+            encodeURIComponent(lector.documento),
         columnas: [
-            { campo: "documento", titulo: "Documento" },
-            { campo: "nombres", titulo: "Nombres" },
-            { campo: "apellidos", titulo: "Apellidos" },
-            { campo: "correo", titulo: "Correo" },
-            { campo: "telefono", titulo: "Teléfono" }
+            "documento", "nombres", "apellidos",
+            "correo", "telefono"
         ],
-        camposCrear: [
-            { nombre: "documento", etiqueta: "Documento", requerido: true, pattern: "[0-9]{6,15}", maxLength: 15 },
-            { nombre: "nombres", etiqueta: "Nombres", requerido: true, maxLength: 100 },
-            { nombre: "apellidos", etiqueta: "Apellidos", requerido: true, maxLength: 100 },
-            { nombre: "correo", etiqueta: "Correo", tipo: "email", requerido: true, maxLength: 255 },
-            { nombre: "telefono", etiqueta: "Teléfono", requerido: true, pattern: "[0-9]{7,15}", maxLength: 15 }
+        crear: [
+            bibCampo("documento", "Documento", {
+                patron: "[0-9]{6,15}"
+            }),
+            ...campos
         ],
-        camposEditar: [
-            { nombre: "nombres", etiqueta: "Nombres", requerido: true, maxLength: 100 },
-            { nombre: "apellidos", etiqueta: "Apellidos", requerido: true, maxLength: 100 },
-            { nombre: "correo", etiqueta: "Correo", tipo: "email", requerido: true, maxLength: 255 },
-            { nombre: "telefono", etiqueta: "Teléfono", requerido: true, pattern: "[0-9]{7,15}", maxLength: 15 }
-        ],
-        crear: lector => peticionAPI("/lectores/", "POST", lector),
-        actualizar: (lector, datos) =>
-            peticionAPI("/lectores/" + encodeURIComponent(lector.documento), "PUT", datos),
-        eliminar: lector =>
-            peticionAPI("/lectores/" + encodeURIComponent(lector.documento), "DELETE")
+        editar: campos
     });
 }
+
+// ==========================================
+// 4. CUENTAS DE LECTORES
+// ==========================================
 
 function gestionarCuentasLectores() {
-    gestionarTabla({
+
+    const campos = [
+        bibCampo("nombre", "Nombre completo", { longitud: 255 }),
+        bibCampo("correo", "Correo", {
+            tipo: "email", longitud: 255
+        }),
+        bibCampo("telefono", "Telefono", {
+            patron: "[0-9]{7,15}"
+        })
+    ];
+
+    bibCRUD({
         titulo: "Cuentas de lectores",
-        textoNuevo: "Crear cuenta",
-        textoEliminar: "Desactivar",
-        cargar: () => peticionAPI("/usuarios/"),
+        base: "/usuarios",
+        lista: "/usuarios",
+        ruta: cuenta => "/usuarios/" + cuenta.id_usuario,
         columnas: [
-            { campo: "id_usuario", titulo: "ID" },
-            { campo: "documento", titulo: "Documento" },
-            { campo: "nombre", titulo: "Nombre" },
-            { campo: "correo", titulo: "Correo" },
-            { campo: "telefono", titulo: "Teléfono" },
-            {
-                campo: "activo",
-                titulo: "Estado",
-                formatear: valor => valor ? "Activa" : "Inactiva"
-            }
+            "id_usuario", "documento", "nombre",
+            "correo", "telefono", "activo"
         ],
-        camposCrear: [
-            { nombre: "documento", etiqueta: "Documento del lector", requerido: true, pattern: "[0-9]{6,15}", maxLength: 15 },
-            { nombre: "nombre", etiqueta: "Nombre", requerido: true, maxLength: 255 },
-            { nombre: "correo", etiqueta: "Correo", tipo: "email", requerido: true, maxLength: 255 },
-            { nombre: "telefono", etiqueta: "Teléfono", requerido: true, pattern: "[0-9]{7,15}", maxLength: 15 },
-            { nombre: "contrasena", etiqueta: "Contraseña (mínimo 8 caracteres)", tipo: "password", requerido: true }
+        crear: [
+            bibCampo("documento", "Documento del lector", {
+                patron: "[0-9]{6,15}"
+            }),
+            ...campos,
+            bibCampo("contrasena", "Contrasena", {
+                tipo: "password", minLongitud: 8, longitud: 72
+            })
         ],
-        camposEditar: [
-            { nombre: "nombre", etiqueta: "Nombre", requerido: true, maxLength: 255 },
-            { nombre: "correo", etiqueta: "Correo", tipo: "email", requerido: true, maxLength: 255 },
-            { nombre: "telefono", etiqueta: "Teléfono", requerido: true, pattern: "[0-9]{7,15}", maxLength: 15 },
-            { nombre: "contrasena", etiqueta: "Nueva contraseña (opcional)", tipo: "password", opcional: true }
+        editar: [
+            ...campos,
+            bibCampo("contrasena", "Nueva contrasena (opcional)", {
+                tipo: "password",
+                minLongitud: 8,
+                longitud: 72,
+                opcional: true
+            })
         ],
-        crear: cuenta => peticionAPI("/usuarios/", "POST", cuenta),
-        actualizar: (cuenta, datos) =>
-            peticionAPI("/usuarios/" + cuenta.id_usuario, "PUT", datos),
-        eliminar: cuenta =>
-            peticionAPI("/usuarios/" + cuenta.id_usuario, "DELETE")
+        textoEliminar: "Desactivar"
     });
 }
+
+// ==========================================
+// 5. GESTION DE PRESTAMOS
+// ==========================================
 
 function gestionarPrestamos() {
-    gestionarTabla({
-        titulo: "Gestión de préstamos",
-        textoNuevo: "Registrar préstamo",
-        cargar: () => peticionAPI("/prestamos/"),
-        columnas: [
-            { campo: "id_prestamo", titulo: "N.º" },
-            { campo: "documento", titulo: "Documento lector" },
-            { campo: "isbn", titulo: "ISBN" },
-            { campo: "id_ejemplar", titulo: "Ejemplar" },
-            { campo: "fecha_prestamo", titulo: "Fecha préstamo" },
-            { campo: "fecha_limite", titulo: "Fecha límite" },
-            {
-                campo: "estado",
-                titulo: "Estado",
-                formatear: (valor, fila) =>
-                    fila.fecha_devolucion ? "Devuelto" : valor
-            }
-        ],
-        camposCrear: [
-            { nombre: "documento", etiqueta: "Documento del lector", requerido: true, pattern: "[0-9]{6,15}", maxLength: 15 },
-            { nombre: "isbn", etiqueta: "ISBN (13 dígitos)", requerido: true, pattern: "[0-9]{13}", maxLength: 13 },
-            { nombre: "id_ejemplar", etiqueta: "Número de ejemplar", tipo: "number", requerido: true, min: 1 }
-        ],
-        crear: prestamo => peticionAPI("/prestamos/", "POST", prestamo)
-    });
+
+    const vista = bibModulo("Gestion de prestamos");
+
+    const columnas = [
+        "id_prestamo", "documento", "isbn",
+        "id_ejemplar", "fecha_prestamo",
+        "fecha_limite", "fecha_devolucion", "estado"
+    ];
+
+    async function cargar() {
+        try {
+            const datos = await peticionAPI("/prestamos");
+            bibTabla(vista.resultado, datos, columnas);
+        } catch (error) {
+            bibMensaje(vista.mensaje, error.message, true);
+        }
+    }
+
+    vista.modulo.insertBefore(
+        bibBoton("Registrar prestamo", () => {
+
+            bibFormulario(
+                vista.formulario,
+                [
+                    bibCampo("documento", "Documento del lector", {
+                        patron: "[0-9]{6,15}"
+                    }),
+                    bibCampo("isbn", "ISBN del libro", {
+                        patron: "[0-9]{13}"
+                    }),
+                    bibCampo("id_ejemplar", "ID del ejemplar", {
+                        tipo: "number", min: 1, max: 2147483647
+                    })
+                ],
+                {},
+                async datos => {
+                    try {
+                        const respuesta = await peticionAPI(
+                            "/prestamos", "POST", datos
+                        );
+
+                        vista.formulario.replaceChildren();
+
+                        bibMensaje(vista.mensaje, respuesta.mensaje);
+
+                        await cargar();
+
+                    } catch (error) {
+                        bibMensaje(vista.mensaje, error.message, true);
+                    }
+                }
+            );
+        }),
+        vista.formulario
+    );
+
+    cargar();
 }
 
-function gestionarDevoluciones() {
-    gestionarTabla({
-        titulo: "Devoluciones pendientes",
-        camposCrear: null,
-        cargar: async () => {
-            const prestamos = await peticionAPI("/prestamos/");
-            return prestamos.filter(prestamo => !prestamo.fecha_devolucion);
-        },
-        columnas: [
-            { campo: "id_prestamo", titulo: "N.º préstamo" },
-            { campo: "documento", titulo: "Documento lector" },
-            { campo: "isbn", titulo: "ISBN" },
-            { campo: "id_ejemplar", titulo: "Ejemplar" },
-            { campo: "fecha_limite", titulo: "Fecha límite" },
-            { campo: "estado", titulo: "Estado" }
-        ],
-        accion: (prestamo, celda, recargar, mostrarMensaje) => {
-            const boton = document.createElement("button");
-            boton.type = "button";
-            boton.textContent = "Registrar devolución";
-            boton.addEventListener("click", async () => {
-                if (!window.confirm("¿Registrar la devolución de este préstamo?")) return;
+// ==========================================
+// 6. GESTION DE DEVOLUCIONES
+// ==========================================
 
-                try {
-                    const resultado = await peticionAPI(
-                        `/prestamos/${prestamo.id_prestamo}/devolucion`,
-                        "PATCH"
-                    );
-                    mostrarMensaje(resultado.mensaje);
-                    await recargar();
-                } catch (error) {
-                    mostrarMensaje(error.message);
-                }
-            });
-            celda.appendChild(boton);
+function gestionarDevoluciones() {
+
+    const vista = bibModulo("Gestion de devoluciones");
+
+    async function cargar() {
+
+        try {
+            const datos = await peticionAPI("/prestamos");
+
+            const pendientes = datos.filter(
+                prestamo => prestamo.fecha_devolucion == null
+            );
+
+            bibTabla(
+                vista.resultado,
+                pendientes,
+                [
+                    "id_prestamo", "documento", "isbn",
+                    "id_ejemplar", "fecha_prestamo",
+                    "fecha_limite", "estado"
+                ],
+                [
+                    {
+                        texto: "Registrar devolucion",
+                        ejecutar: async prestamo => {
+
+                            if (!confirm("Confirma la devolucion?")) return;
+
+                            try {
+                                const respuesta = await peticionAPI(
+                                    "/prestamos/" +
+                                    prestamo.id_prestamo +
+                                    "/devolucion",
+                                    "PATCH"
+                                );
+
+                                bibMensaje(
+                                    vista.mensaje,
+                                    respuesta.mensaje
+                                );
+
+                                await cargar();
+
+                            } catch (error) {
+                                bibMensaje(
+                                    vista.mensaje,
+                                    error.message,
+                                    true
+                                );
+                            }
+                        }
+                    }
+                ]
+            );
+
+        } catch (error) {
+            bibMensaje(vista.mensaje, error.message, true);
         }
-    });
+    }
+
+    cargar();
 }

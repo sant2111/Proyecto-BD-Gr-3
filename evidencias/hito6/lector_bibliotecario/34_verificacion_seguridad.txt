@@ -1,0 +1,4 @@
+Resumen de resultados observados en las pruebas de API (16/12/2026). No es una transcripcion literal.
+Sin token: GET /libros -> 401. Token invalido: GET /libros -> 401.
+Lector: GET /libros y /prestamos/historial -> 200; GET /lectores, /usuarios, /prestamos y /reportes/libros-prestados -> 403.
+Bibliotecario: GET /libros, /lectores, /prestamos y /usuarios -> 200; GET /prestamos/historial y /reportes/libros-prestados -> 403.
