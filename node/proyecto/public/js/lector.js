@@ -1,88 +1,150 @@
-function crearTabla(columnas, filas) {
+﻿async function mostrarCatalogo() {
+    await cargarModuloLector(
+        "Catálogo de libros",
+        "/libros",
+        [
+            ["isbn", "ISBN"],
+            ["titulo", "Título"],
+            ["autor", "Autor"],
+            ["categoria", "Categoría"],
+            ["ejemplares", "Ejemplares"],
+            ["prestados", "Prestados"],
+            ["disponibles", "Disponibles"]
+        ],
+        true
+    );
+}
+
+async function mostrarHistorial() {
+    await cargarModuloLector(
+        "Mis préstamos",
+        "/prestamos/historial",
+        null,
+        false
+    );
+}
+
+async function cargarModuloLector(titulo, ruta, columnas, buscar) {
+
+    contenido.innerHTML = `
+        <h1></h1>
+        <div class="tarjeta modulo-lector">
+            <p class="mensaje-lector">Cargando información...</p>
+            <div class="resultado-lector"></div>
+        </div>
+    `;
+
+    contenido.querySelector("h1").textContent = titulo;
+
+    const modulo = contenido.querySelector(".modulo-lector");
+    const mensaje = modulo.querySelector(".mensaje-lector");
+    const resultado = modulo.querySelector(".resultado-lector");
+
+    try {
+        const datos = await peticionAPI(ruta);
+
+        if (!Array.isArray(datos)) {
+            throw new Error("Respuesta inesperada de la API");
+        }
+
+        if (!modulo.isConnected) return;
+
+        mensaje.textContent = "Registros encontrados: " + datos.length;
+
+        if (!columnas && datos.length > 0) {
+            columnas = Object.keys(datos[0]).map(campo => [
+                campo,
+                campo.replace(/_/g, " ")
+            ]);
+        }
+
+        columnas = columnas || [];
+
+        if (buscar) {
+            const buscador = document.createElement("input");
+
+            buscador.type = "search";
+            buscador.placeholder = "Buscar título, autor, categoría o ISBN";
+            buscador.className = "buscador-lector";
+
+            modulo.insertBefore(buscador, mensaje);
+
+            buscador.addEventListener("input", function () {
+
+                const texto = buscador.value.toLowerCase().trim();
+
+                const filtrados = datos.filter(libro =>
+                    ["isbn", "titulo", "autor", "categoria"].some(
+                        campo => String(libro[campo] ?? "")
+                            .toLowerCase().includes(texto)
+                    )
+                );
+
+                mensaje.textContent =
+                    "Registros encontrados: " + filtrados.length;
+
+                tablaLector(resultado, filtrados, columnas);
+            });
+        }
+
+        tablaLector(resultado, datos, columnas);
+
+    } catch (error) {
+        mensaje.textContent = error.message;
+        mensaje.className = "mensaje error";
+    }
+}
+
+function tablaLector(contenedor, datos, columnas) {
+
+    contenedor.replaceChildren();
+
+    if (datos.length === 0) {
+        contenedor.textContent = "No hay registros para mostrar.";
+        return;
+    }
+
     const tabla = document.createElement("table");
-    tabla.className = "tabla-datos";
+    tabla.className = "tabla-lector";
+
     const encabezado = tabla.createTHead().insertRow();
 
-    columnas.forEach(columna => {
-        const celda = document.createElement("th");
-        celda.textContent = columna.nombre;
-        encabezado.appendChild(celda);
+    columnas.forEach(function (columna) {
+        const th = document.createElement("th");
+        th.textContent = columna[1];
+        encabezado.appendChild(th);
     });
 
     const cuerpo = tabla.createTBody();
 
-    filas.forEach(fila => {
-        const tr = cuerpo.insertRow();
+    datos.forEach(function (registro) {
 
-        columnas.forEach(columna => {
-            const celda = tr.insertCell();
-            const valor = fila[columna.campo];
+        const fila = cuerpo.insertRow();
 
-            celda.textContent = valor ?? "—";
+        columnas.forEach(function (columna) {
+
+            const campo = columna[0];
+            const celda = fila.insertCell();
+            let valor = registro[campo];
+
+            if (valor == null) {
+                valor = "—";
+            } else if (
+                campo.startsWith("fecha") &&
+                /^\d{4}-\d{2}-\d{2}/.test(String(valor))
+            ) {
+                valor = String(valor).substring(0, 10);
+            }
+
+            celda.textContent = valor;
+
+            if (campo === "disponibles") {
+                celda.className = Number(valor) > 0
+                    ? "disponible-lector"
+                    : "agotado-lector";
+            }
         });
     });
 
-    return tabla;
-}
-function crearTarjetaTabla(tabla) {
-    const tarjeta = document.createElement("section");
-    tarjeta.className = "tabla-card";
-
-    const desplazamiento = document.createElement("div");
-    desplazamiento.className = "tabla-scroll";
-    desplazamiento.appendChild(tabla);
-    tarjeta.appendChild(desplazamiento);
-
-    return tarjeta;
-}
-
-async function mostrarCatalogo() {
-    contenido.innerHTML = "<h1>Catálogo de libros</h1><p>Cargando...</p>";
-
-    try {
-        const libros = await peticionAPI("/libros/");
-
-        contenido.innerHTML = "<h1>Catálogo de libros</h1>";
-
-        if (libros.length === 0) {
-            contenido.append("No hay libros registrados.");
-            return;
-        }
-
-        contenido.appendChild(crearTarjetaTabla(crearTabla([
-            { campo: "titulo", nombre: "Título" },
-            { campo: "autor", nombre: "Autor" },
-            { campo: "categoria", nombre: "Categoría" },
-            { campo: "disponibles", nombre: "Disponibles" }
-        ], libros)));
-    } catch (error) {
-        contenido.textContent = "No se pudo cargar el catálogo: " + error.message;
-    }
-}
-
-async function mostrarHistorial() {
-    contenido.innerHTML = "<h1>Mis préstamos</h1><p>Cargando...</p>";
-
-    try {
-        const prestamos = await peticionAPI("/prestamos/historial");
-
-        contenido.innerHTML = "<h1>Mis préstamos</h1>";
-
-        if (prestamos.length === 0) {
-            contenido.append("Aún no tienes préstamos.");
-            return;
-        }
-
-        const tabla = crearTabla([
-            { campo: "titulo", nombre: "Libro" },
-            { campo: "fecha_prestamo", nombre: "Fecha del préstamo" },
-            { campo: "fecha_limite", nombre: "Fecha límite" },
-            { campo: "fecha_devolucion", nombre: "Fecha de devolución" },
-            { campo: "estado", nombre: "Estado" }
-        ], prestamos);
-
-        contenido.appendChild(crearTarjetaTabla(tabla));
-    } catch (error) {
-        contenido.textContent = "No se pudo cargar el historial: " + error.message;
-    }
+    contenedor.appendChild(tabla);
 }

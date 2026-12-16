@@ -1,0 +1,3 @@
+Hito 6 - Grupo 3 - Lector y bibliotecario
+33 capturas de pruebas del 16 de diciembre de 2026. Las dos ultimas corresponden a la version integrada. Se excluyen capturas de login con contrasenas visibles. Las pruebas de administrador y auditor ya estan en el repositorio.
+Nota: una cuenta inicial requirio un restablecimiento manual de contrasena; una cuenta nueva posterior pudo iniciar sesion sin ese ajuste.

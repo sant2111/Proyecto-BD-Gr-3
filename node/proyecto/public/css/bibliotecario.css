@@ -97,3 +97,93 @@
         padding: 12px;
     }
 }
+
+/* Estilos del modulo bibliotecario Hito 6 */
+.bib-modulo {
+    padding: 20px;
+    background: white;
+    border-radius: 12px;
+}
+
+.bib-formulario {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    padding: 20px;
+    margin: 20px 0;
+    background: #f1f5f9;
+    border-radius: 8px;
+}
+
+.bib-formulario label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-weight: bold;
+}
+
+.bib-formulario input,
+.bib-modulo select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    box-sizing: border-box;
+}
+
+.bib-boton {
+    padding: 10px 14px;
+    margin: 5px;
+    background: #1e3a5f;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.bib-boton:hover {
+    background: #315d8c;
+}
+
+.bib-boton:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}
+
+.bib-resultado {
+    overflow-x: auto;
+    margin-top: 20px;
+}
+
+.bib-tabla {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.bib-tabla th {
+    background: #1e3a5f;
+    color: white;
+    padding: 12px;
+    text-align: left;
+    text-transform: capitalize;
+}
+
+.bib-tabla td {
+    padding: 10px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.bib-tabla tr:nth-child(even) {
+    background: #f1f5f9;
+}
+
+.bib-exito {
+    color: #15803d;
+    font-weight: bold;
+}
+
+.bib-error {
+    color: #dc2626;
+    font-weight: bold;
+}
